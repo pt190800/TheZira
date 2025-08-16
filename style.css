@@ -1,0 +1,246 @@
+body {
+  font-family: 'Rubik', sans-serif;
+  direction: rtl;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #0e2d2d, #e1bee7);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+}
+
+#arena {
+  max-width: 1200px;
+  width: 95%;
+  margin: 30px auto;
+  background: rgba(209, 211, 197, 0.9);
+  padding: 50px;
+  border-radius: 29px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+#grid-container {
+  width: 80%; /* או מספר קבוע כמו 600px */
+  margin-bottom: 30px;
+  padding: 10px;
+  border-radius: 20px;
+  background: #f0f4f8;
+  box-shadow: 0 6px 24px rgba(223, 221, 110, 0.12);
+  margin-right: 100px; /* תזוזה שמאלה */
+
+}
+
+#grid-title {
+  font-size: 1.8em;
+  margin-bottom: 15px;
+  font-weight: 700;
+  text-align: center;
+  color: #aba9ae;
+}
+#grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 12px; /* רווח בין עמודות */
+  row-gap: 12px;   /* רווח בין שורות (למשל) */
+  justify-items: center;
+
+}
+
+.player-box {
+  width: 100%;
+  height: 80px;
+  background: #d2e0f5;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.0em;
+  font-weight: bold;
+  text-align: center;
+  transition: 0.2s ease;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.player-box:hover {
+  transform: scale(1.05);
+}
+
+.player-box.eliminated {
+  background: #bdbdbd;
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+
+#battle-area {
+  background: #0c0c24;
+  border-radius: 20px;
+  padding: 35px;
+  margin-top: 25px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  border: 1px solid #d6d4ce;
+  transition: all 0.3s ease-in-out;
+  backdrop-filter: blur(4px);
+}
+
+.timers {
+  display: flex;
+  justify-content: space-around;
+  margin: 25px 0;
+  gap: 20px;
+}
+
+.timer {
+  font-size: 34px;
+  font-weight: bold;
+  background: #fdf6e3; /* גוון וניל פסטלי */
+  padding: 20px 36px;
+  border-radius: 20px;
+  color: #3e3e3e;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2dfc9;
+  transition: transform 0.2s ease;
+}
+
+.timer:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+
+
+#big-question-text {
+  font-size: 2.2em;
+  text-align: center;
+  font-weight: 900;
+  color: #311b92;
+  margin: 30px 0 15px 0;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.1);
+}
+
+#question-area {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.question-image-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 20px;
+}
+
+#question-image {
+  max-width: 430px;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+  object-fit: contain;
+}
+
+
+#question-area button {
+  margin: 8px;
+  padding: 14px 28px;
+  font-size: 1.05em;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+#question-area button:first-child {
+  background-color: #43a047;
+  color: white;
+}
+
+#question-area button:first-child:hover {
+  background-color: #388e3c;
+}
+
+#question-area button:last-child {
+  background-color: #e53935;
+  color: white;
+}
+
+#question-area button:last-child:hover {
+  background-color: #c62828;
+}
+
+#start-game-btn,
+#start-timers-btn,
+#new-battle-btn {
+  padding: 14px 32px;
+  font-size: 1.2em;
+  border-radius: 12px;
+  border: none;
+  background-color: #3949ab;
+  color: white;
+  cursor: pointer;
+  margin-top: 25px;
+  transition: 0.3s ease-in-out;
+}
+
+#start-game-btn:hover,
+#start-timers-btn:hover,
+#new-battle-btn:hover {
+  background-color: #283593;
+}
+.player-active {
+  animation: pulse 1s infinite;
+  background-color: #ffe082 !important;
+  box-shadow: 0 0 15px #ffcc00;
+  color: green;
+  font-weight: bold;
+}
+
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+.player-timer {
+  width: 140px;
+  text-align: center;
+}
+.player-box {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+#grid-container {
+  border: 2px solid white;
+  border-radius: 20px;
+  padding: 20px;
+  background: #364049;
+}
+#battle-topic-announcement {
+  font-size: 1.6em;
+  color: white;
+  background-color: transparent;
+  padding: 12px 24px;
+  border-radius: 0;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: bold;
+  text-shadow: 1px 1px 6px #000;
+  box-shadow: none;
+  border: none;
+}
+#question-area button:active {
+  transform: scale(0.95);
+}
+#big-question-text {
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+}
+#battle-area {
+  background: #3e3e7e;
+}
+.battle-title {
+  color: #ffeb3b; /* צהוב בהיר */
+  text-shadow: 1px 1px 6px black;
+}
+
